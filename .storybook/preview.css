@@ -1,0 +1,164 @@
+/* Match the published design-system spec: critical UI fonts + local UK plate face. */
+@import url("https://fonts.googleapis.com/css2?family=Epilogue:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap");
+
+@source "../../components/**/*.tsx";
+@source "../stories/**/*.tsx";
+
+@import "tailwindcss";
+
+@font-face {
+  font-family: "UK Number Plate";
+  src:
+    local("UK Number Plate"),
+    local("UKNumberPlate"),
+    url("../fonts/UKNumberPlate.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "UKNumberPlate";
+  src:
+    local("UK Number Plate"),
+    local("UKNumberPlate"),
+    url("../fonts/UKNumberPlate.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Primitive-friendly canvas: scrollable, no clipped viewport */
+html,
+body,
+#root,
+#storybook-root {
+  height: auto !important;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.08), transparent 24%),
+    linear-gradient(180deg, #0a0a0a 0%, #060b18 100%) !important;
+  color: #f4f6fc;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.sb-show-main {
+  overflow: auto !important;
+  height: auto !important;
+  padding: 60px 0;
+  background: transparent !important;
+}
+
+.sb-main-padded,
+.sb-story,
+.sb-preview,
+.sb-preview-wrap {
+  background: transparent !important;
+}
+
+.sbdocs-wrapper,
+.sbdocs {
+  background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.08), transparent 24%),
+    linear-gradient(180deg, #0a0a0a 0%, #060b18 100%);
+}
+
+/* Typography — avoid faded inherited opacity in the preview iframe */
+h1,
+h2,
+h3,
+p {
+  opacity: 1 !important;
+}
+
+/* Primitive story helpers — neutral */
+.ds-story-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.ds-story-shell {
+  min-height: 100vh;
+}
+
+.ds-story-shell-light {
+  background:
+    radial-gradient(circle at top, rgba(37, 99, 235, 0.05), transparent 34%),
+    linear-gradient(180deg, #f8f9fe 0%, #eef2ff 100%);
+}
+
+.ds-story-shell-dark {
+  background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.14), transparent 28%),
+    linear-gradient(180deg, #060b18 0%, #081528 100%);
+}
+
+.ds-story-grid {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 960px) {
+  .ds-story-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ds-story-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.ds-story-caption {
+  margin: 0 0 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #64748b;
+}
+
+.ds-story-caption-dark {
+  color: #475569;
+}
+
+.ds-story-panel {
+  border-radius: 0.75rem;
+  border: 1px solid rgb(226 232 240);
+  background: #fff;
+  padding: 1.5rem;
+}
+
+.ds-spec-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, rgba(96, 165, 250, 0.08), transparent 24%),
+    linear-gradient(180deg, #0a0a0a 0%, #060b18 100%);
+}
+
+.ds-spec-grid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+@media (min-width: 860px) {
+  .ds-spec-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ds-spec-grid-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .ds-spec-grid-4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

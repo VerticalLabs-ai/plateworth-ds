@@ -1,0 +1,1 @@
+const t={parameters:{layout:"fullscreen",controls:{expanded:!0},backgrounds:{disable:!0},options:{storySort:{order:["Design System",["Foundations",["DSFoundations"],"Primitives",["DSButton","DSInput","DSCard","DSContainer"],"Marketing",["DSMarketingButtons","DSCardShowcase","DSWaitlistSection"]]]}}}};export{t as default};
